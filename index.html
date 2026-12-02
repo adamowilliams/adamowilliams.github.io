@@ -3,68 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adam Williams · Mjukvaruingenjör</title>
-    <meta name="description" content="Mjukvaruingenjör på Leadcaller i Göteborg.">
+    <title>Adam Williams</title>
+    <meta name="description" content="Adam Williams, mjukvaruingenjör i Göteborg.">
     <meta name="color-scheme" content="light dark">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <canvas id="terrain" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="route" aria-hidden="true"><i id="route-fill"></i></div>
+
+    <header class="hud">
+        <a class="mark" href="#top" aria-label="Till toppen">AW</a>
+        <button id="autopilot" class="pilot" type="button" aria-pressed="false">
+            <span class="lamp" aria-hidden="true"></span>
+            <span>Autopilot</span>
+            <span class="pilot-state" id="pilot-state">av</span>
+        </button>
+    </header>
+
     <main class="page">
-        <header class="head">
-            <img class="avatar" src="assets/profilpic3.jpg" alt="Adam Williams" width="72" height="72">
-            <div>
-                <h1>Adam Williams</h1>
-                <p class="role">Mjukvaruingenjör på Leadcaller i Göteborg</p>
+        <div class="dog-track" id="dog-track" aria-hidden="true">
+            <div class="dog-wrap">
+                <figure class="dog" id="dog">
+                    <img class="awake" src="assets/hund.jpg" alt="" width="148" height="148">
+                    <img class="asleep" src="assets/hund-sover.jpg" alt="" width="148" height="148">
+                </figure>
+                <span class="zzz"><span>z</span><span>z</span><span>Z</span></span>
+                <button class="bone" type="button" aria-label="Kasta benet till Otto"><span class="bone-icon"></span><span class="bone-hint">kasta</span></button>
             </div>
-        </header>
+        </div>
 
-        <nav class="links" aria-label="Kontakt">
-            <a href="https://github.com/adamowilliams" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://linkedin.com/in/adam-williams-614870167" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="mailto:adamw.codes@gmail.com">E-post</a>
-        </nav>
-
-        <p class="rule">Min tumregel är att det jag gör mer än tre gånger om dagen förtjänar att bli enklare.</p>
-        <p>Jag jobbar över hela plattformen och tycker mest om att följa något hela vägen ut till dem som använder det och se vad som skaver.</p>
-
-        <section id="nu">
-            <h2>Nu</h2>
-            <p><a href="https://www.leadcaller.com" target="_blank" rel="noopener">Leadcaller</a> gör AI som svarar i telefon och chatt på företags webbplatser. Plattformen har hanterat över 100 000 samtal sedan april 2026. Några saker jag har byggt där:</p>
-
-            <article class="work">
-                <h3>Återuppringning och tidsbokning</h3>
-                <p>Besökare som lämnar sitt nummer på en kunds webbplats blir uppringda, antingen av personalen eller av en AI-agent som tar reda på vad ärendet gäller och bokar en tid. Jag har jobbat med samtalsflödet, kopplingen till personalens telefoner och att tider bokas i kundföretagets tidszon.</p>
-                <p class="stack">TypeScript, Node.js, Twilio, OpenAI</p>
-            </article>
-
-            <article class="work">
-                <h3>Verktyg för säljteamet</h3>
-                <p>Säljarna ringer mycket, och varje manuellt steg märks. Jag har byggt verktygen runt deras dag: ringlistor som fylls på av sig själva, en tavla som visar dagens läge och kopplingar till systemet de ringer i.</p>
-                <p class="stack">TypeScript, Remix, PostgreSQL</p>
-            </article>
-
-            <article class="work">
-                <h3>Från kod till produktion</h3>
-                <p>Varje ändring deployas till en testmiljö där tester och kontroller körs automatiskt. Bara en körning där allt är grönt kan släppas, och både släpp och tillbakarullning i produktion är ett kommando var.</p>
-                <p class="stack">GitHub Actions, AWS, SST</p>
-            </article>
-
-            <article class="work">
-                <h3>Infrastrukturen</h3>
-                <p>Plattformen körs på AWS med infrastrukturen som kod. Jag har gjort testmiljön billigare genom att stänga ner den nätter och helger och ta bort resurser som ingen använde.</p>
-                <p class="stack">AWS, ECS, Lambda, DynamoDB, PostgreSQL</p>
-            </article>
+        <section class="hero" id="top">
+            <div class="stop" data-dwell="3600">
+                <img class="avatar reveal" src="assets/profilpic3.jpg" alt="Adam Williams" width="88" height="88">
+                <p class="role reveal">Mjukvaruingenjör i Göteborg</p>
+                <h1 class="reveal">Adam Williams</h1>
+                <nav class="links reveal" aria-label="Kontakt">
+                    <a href="https://github.com/adamowilliams" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://linkedin.com/in/adam-williams-614870167" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:adamw.codes@gmail.com">E-post</a>
+                </nav>
+            </div>
+            <p class="rule stop reveal">Min tumregel är att det jag gör mer än tre gånger om dagen förtjänar att bli enklare.</p>
+            <p class="lead stop reveal">Jag tycker mest om att följa något hela vägen ut till dem som använder det och se vad som skaver.</p>
         </section>
 
-        <section>
-            <h2>Hur jag jobbar</h2>
-            <p>Jag använder AI varje dag, och mycket av min kod skrivs med hjälp av kodagenter. Allt läser och testar jag själv innan det släpps.</p>
-            <p>Jag ger mig gärna på sådant jag inte kan än. Just nu är det röstmodeller i realtid och hur man mäter om en AI-ändring blev bättre eller sämre.</p>
+        <section class="block" id="hur">
+            <h2 class="reveal">Hur jag jobbar</h2>
+            <p class="stop reveal">Jag använder AI varje dag, och mycket av min kod skrivs med hjälp av kodagenter. Allt läser och testar jag själv innan det släpps.</p>
+            <p class="stop reveal">Jag ger mig gärna på sådant jag inte kan än. Just nu är det röstmodeller i realtid och hur man mäter om en AI-ändring blev bättre eller sämre.</p>
         </section>
 
-        <section id="tidigare">
-            <h2>Tidigare</h2>
-            <ul class="earlier">
+        <section class="block" id="nu">
+            <h2 class="reveal">Nu</h2>
+            <p class="stop reveal">Just nu bygger jag på <a href="https://www.leadcaller.com" target="_blank" rel="noopener">Leadcaller</a>, som gör AI som svarar i telefon och chatt på företags webbplatser. Jag jobbar över hela plattformen, som har hanterat över 100&nbsp;000 samtal sedan april 2026.</p>
+
+            <ol class="work">
+                <li class="stop reveal">
+                    <h3>Återuppringning och tidsbokning</h3>
+                    <p>Besökare som lämnar sitt nummer på en kunds webbplats blir uppringda, antingen av personalen eller av en AI-agent som tar reda på vad ärendet gäller och bokar en tid. Jag har jobbat med samtalsflödet, kopplingen till personalens telefoner och att tider bokas i kundföretagets tidszon.</p>
+                    <p class="stack">TypeScript, Node.js, Twilio, OpenAI</p>
+                </li>
+                <li class="stop reveal">
+                    <h3>Verktyg för säljteamet</h3>
+                    <p>Säljarna ringer mycket, och varje manuellt steg märks. Jag har byggt verktygen runt deras dag: ringlistor som fylls på av sig själva, en tavla som visar dagens läge och kopplingar till systemet de ringer i.</p>
+                    <p class="stack">TypeScript, Remix, PostgreSQL</p>
+                </li>
+                <li class="stop reveal">
+                    <h3>Från kod till produktion</h3>
+                    <p>Varje ändring deployas till en testmiljö där tester och kontroller körs automatiskt. Bara en körning där allt är grönt kan släppas, och både släpp och tillbakarullning i produktion är ett kommando var.</p>
+                    <p class="stack">GitHub Actions, AWS, SST</p>
+                </li>
+                <li class="stop reveal">
+                    <h3>Infrastrukturen</h3>
+                    <p>Plattformen körs på AWS med infrastrukturen som kod. Jag har gjort testmiljön billigare genom att stänga ner den nätter och helger och ta bort resurser som ingen använde.</p>
+                    <p class="stack">AWS, ECS, Lambda, DynamoDB, PostgreSQL</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="block" id="tidigare">
+            <h2 class="reveal">Tidigare</h2>
+            <ul class="earlier stop reveal" data-dwell="6500">
                 <li>
                     <h3>Compliance-plattform <span class="year">2025</span></h3>
                     <p>Var med och grundade ett verktyg för EU:s hållbarhetsregler. Jag byggde databasen och logiken som räknar ut vilka regler som gäller för ett visst företag.</p>
@@ -84,14 +106,29 @@
             </ul>
         </section>
 
-        <section id="utanfor">
-            <h2>Utanför jobbet</h2>
-            <p>Jag är helst ute i naturen med min hund. Annars blir det spel, brännboll eller något annat sportigt med vänner, och gärna bastu efteråt.</p>
+        <section class="block outside" id="utanfor">
+            <h2 class="reveal">Utanför jobbet</h2>
+            <div class="dog-wrap dog-inline reveal" aria-hidden="true">
+                <figure class="dog">
+                    <img class="awake" src="assets/hund.jpg" alt="" width="112" height="112">
+                    <img class="asleep" src="assets/hund-sover.jpg" alt="" width="112" height="112">
+                </figure>
+                <span class="zzz"><span>z</span><span>z</span><span>Z</span></span>
+                <button class="bone" type="button" aria-label="Kasta benet till Otto"><span class="bone-icon"></span><span class="bone-hint">kasta</span></button>
+            </div>
+            <p class="big stop reveal">Jag är helst ute i naturen med min hund. Annars blir det spel, brännboll eller något annat sportigt med vänner, och gärna bastu efteråt.</p>
         </section>
 
-        <footer class="foot">
+        <footer class="foot stop reveal" data-dwell="2600">
             <p>Mitt cv skickar jag gärna. <a href="mailto:adamw.codes@gmail.com?subject=Cv">Mejla mig</a>.</p>
         </footer>
     </main>
+
+    <p class="hint" id="hint" aria-live="polite"></p>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+    <script src="app.js" defer></script>
 </body>
 </html>
