@@ -26,13 +26,14 @@
     </header>
 
     <main class="page">
-        <div class="dog-track" id="dog-track" aria-hidden="true">
+        <div class="dog-track" id="dog-track">
             <div class="dog-wrap">
-                <figure class="dog" id="dog">
+                <figure class="dog" id="dog" role="button" tabindex="0" aria-label="Klappa Otto" title="Klappa Otto">
                     <img class="awake" src="assets/hund.jpg" alt="" width="148" height="148" loading="lazy" decoding="async">
                     <img class="asleep" src="assets/hund-sover.jpg" alt="" width="148" height="148" loading="lazy" decoding="async">
+                    <img class="petted" src="assets/hund-klappad.jpg" alt="" width="148" height="148" loading="lazy" decoding="async">
                 </figure>
-                <span class="zzz"><span>z</span><span>z</span><span>Z</span></span>
+                <span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></span>
                 <button class="bone" type="button" aria-label="Kasta benet till Otto"><span class="bone-icon"></span><span class="bone-hint">kasta</span></button>
             </div>
         </div>
@@ -110,12 +111,13 @@
 
         <section class="block outside" id="utanfor">
             <h2 class="reveal">Utanför jobbet</h2>
-            <div class="dog-wrap dog-inline reveal" aria-hidden="true">
-                <figure class="dog">
+            <div class="dog-wrap dog-inline reveal">
+                <figure class="dog" role="button" tabindex="0" aria-label="Klappa Otto" title="Klappa Otto">
                     <img class="awake" src="assets/hund.jpg" alt="" width="112" height="112" loading="lazy" decoding="async">
                     <img class="asleep" src="assets/hund-sover.jpg" alt="" width="112" height="112" loading="lazy" decoding="async">
+                    <img class="petted" src="assets/hund-klappad.jpg" alt="" width="112" height="112" loading="lazy" decoding="async">
                 </figure>
-                <span class="zzz"><span>z</span><span>z</span><span>Z</span></span>
+                <span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></span>
                 <button class="bone" type="button" aria-label="Kasta benet till Otto"><span class="bone-icon"></span><span class="bone-hint">kasta</span></button>
             </div>
             <p class="big stop reveal">Jag är helst ute i naturen med min tjej och hunden Otto, gärna runt en eld med något på grillen. På vintrarna kör jag skoter vid familjens stuga i Grundfors. Annars blir det spel, brännboll eller något annat sportigt med vänner, och gärna bastu efteråt.</p>

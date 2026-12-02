@@ -224,6 +224,41 @@ body.dog-asleep .dog .asleep {
     opacity: 1;
 }
 
+.dog[role="button"] {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.dog[role="button"]:focus-visible {
+    outline-offset: 4px;
+    border-radius: 50%;
+}
+
+.dog .petted {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.dog.is-petted .petted {
+    opacity: 1;
+}
+
+.heart {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 29;
+    pointer-events: none;
+    background: var(--accent);
+    -webkit-mask: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/heart-fill.svg") center / contain no-repeat;
+    mask: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/fill/heart-fill.svg") center / contain no-repeat;
+    will-change: transform, opacity;
+}
+
+.heart.light {
+    background: color-mix(in srgb, var(--accent) 55%, #ffffff);
+}
+
 .dog-track {
     position: absolute;
     left: calc(100% + clamp(60px, 9vw, 160px));
@@ -397,6 +432,7 @@ body.dog-asleep .zzz span {
     height: 100%;
 }
 
+.dog-actor .petted,
 .dog-actor .asleep {
     display: none;
 }

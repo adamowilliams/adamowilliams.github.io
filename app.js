@@ -242,6 +242,76 @@
     }
 
     setupFetchGame();
+    setupPetting();
+
+    function setupPetting() {
+        const PETTED_MS = 1800;
+        const MAX_HEARTS = 36;
+        let liveHearts = 0;
+
+        function spawnHearts(figure) {
+            const rect = figure.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height * 0.25;
+            for (let i = 0; i < 6 && liveHearts < MAX_HEARTS; i++) {
+                const heart = document.createElement("span");
+                heart.className = i % 3 === 0 ? "heart light" : "heart";
+                const size = 12 + Math.random() * 16;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                const x = originX - size / 2 + (Math.random() - 0.5) * rect.width * 0.5;
+                const y = originY - size / 2;
+                const drift = (Math.random() - 0.5) * 90;
+                const rise = 90 + Math.random() * 80;
+                const tilt = (Math.random() - 0.5) * 40;
+                body.appendChild(heart);
+                liveHearts++;
+                const animation = heart.animate(
+                    [
+                        { transform: `translate(${x}px, ${y}px) scale(0.3) rotate(${-tilt}deg)`, opacity: 0 },
+                        { transform: `translate(${x + drift * 0.2}px, ${y - 24}px) scale(1.1) rotate(0deg)`, opacity: 1, offset: 0.18 },
+                        { transform: `translate(${x + drift}px, ${y - rise}px) scale(0.85) rotate(${tilt}deg)`, opacity: 0 },
+                    ],
+                    { duration: 1100 + Math.random() * 700, delay: i * 70, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)", fill: "both" }
+                );
+                animation.onfinish = () => {
+                    heart.remove();
+                    liveHearts--;
+                };
+            }
+        }
+
+        function nuzzle(figure) {
+            figure.querySelectorAll("img").forEach((img) =>
+                img.animate([{ transform: "scale(1)" }, { transform: "scale(1.1)" }, { transform: "scale(1)" }], { duration: 450, easing: "ease-out" })
+            );
+        }
+
+        document.querySelectorAll('.dog-wrap .dog[role="button"]').forEach((figure) => {
+            let pettedTimer = 0;
+            const pet = () => {
+                if (fetching) return;
+                clearTimeout(napTimer);
+                body.classList.remove("dog-asleep");
+                figure.classList.add("is-petted");
+                clearTimeout(pettedTimer);
+                pettedTimer = setTimeout(() => {
+                    figure.classList.remove("is-petted");
+                    wakeDog();
+                }, PETTED_MS);
+                if (!reduceMotion) {
+                    nuzzle(figure);
+                    spawnHearts(figure);
+                }
+            };
+            figure.addEventListener("click", pet);
+            figure.addEventListener("keydown", (event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                pet();
+            });
+        });
+    }
 
     if (!reduceMotion && !location.hash) {
         setTimeout(() => {
@@ -523,6 +593,9 @@
                 });
                 const runner = figure.cloneNode(true);
                 runner.removeAttribute("id");
+                runner.removeAttribute("role");
+                runner.removeAttribute("tabindex");
+                runner.classList.remove("is-petted");
                 runner.style.transform = "none";
                 runner.querySelector(".awake").src = RUNNING_FACE;
                 actor.appendChild(runner);
