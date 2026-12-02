@@ -280,7 +280,9 @@
         const BONE_FLAT_ANGLE = 45;
         const BONE_REST_ANGLE = 35;
         const RUNNING_FACE = "assets/hund-springer.jpg";
-        new Image().src = RUNNING_FACE;
+        const preloadRunningFace = () => { new Image().src = RUNNING_FACE; };
+        if ("requestIdleCallback" in window) requestIdleCallback(preloadRunningFace, { timeout: 4000 });
+        else setTimeout(preloadRunningFace, 2500);
         // Drawn running to the right; a trot moves diagonal pairs together, so near-front and far-back share a phase.
         const leg = (classes, hipX) => `
             <g class="leg ${classes}" style="transform-origin: ${hipX}px 2px">

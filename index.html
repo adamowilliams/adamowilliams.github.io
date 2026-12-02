@@ -6,6 +6,8 @@
     <title>Adam Williams</title>
     <meta name="description" content="Adam Williams, mjukvaruingenjör i Göteborg.">
     <meta name="color-scheme" content="light dark">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,8 +29,8 @@
         <div class="dog-track" id="dog-track" aria-hidden="true">
             <div class="dog-wrap">
                 <figure class="dog" id="dog">
-                    <img class="awake" src="assets/hund.jpg" alt="" width="148" height="148">
-                    <img class="asleep" src="assets/hund-sover.jpg" alt="" width="148" height="148">
+                    <img class="awake" src="assets/hund.jpg" alt="" width="148" height="148" loading="lazy" decoding="async">
+                    <img class="asleep" src="assets/hund-sover.jpg" alt="" width="148" height="148" loading="lazy" decoding="async">
                 </figure>
                 <span class="zzz"><span>z</span><span>z</span><span>Z</span></span>
                 <button class="bone" type="button" aria-label="Kasta benet till Otto"><span class="bone-icon"></span><span class="bone-hint">kasta</span></button>
@@ -37,17 +39,17 @@
 
         <section class="hero" id="top">
             <div class="stop" data-dwell="3600">
-                <img class="avatar reveal" src="assets/profilpic3.jpg" alt="Adam Williams" width="88" height="88">
-                <p class="role reveal">Mjukvaruingenjör i Göteborg</p>
-                <h1 class="reveal">Adam Williams</h1>
-                <nav class="links reveal" aria-label="Kontakt">
+                <img class="avatar" src="assets/adam.jpg" alt="Adam Williams" width="88" height="88" fetchpriority="high">
+                <p class="role">Mjukvaruingenjör i Göteborg</p>
+                <h1>Adam Williams</h1>
+                <nav class="links" aria-label="Kontakt">
                     <a href="https://github.com/adamowilliams" target="_blank" rel="noopener">GitHub</a>
                     <a href="https://linkedin.com/in/adam-williams-614870167" target="_blank" rel="noopener">LinkedIn</a>
                     <a href="mailto:adamw.codes@gmail.com">E-post</a>
                 </nav>
             </div>
-            <p class="rule stop reveal">Min tumregel är att det jag gör mer än tre gånger om dagen förtjänar att bli enklare.</p>
-            <p class="lead stop reveal">Jag tycker mest om att följa något hela vägen ut till dem som använder det och se vad som skaver.</p>
+            <p class="rule stop">Min tumregel är att det jag gör mer än tre gånger om dagen förtjänar att bli enklare.</p>
+            <p class="lead stop">Jag tycker mest om att följa något hela vägen ut till dem som använder det och se vad som skaver.</p>
         </section>
 
         <section class="block" id="hur">
@@ -110,8 +112,8 @@
             <h2 class="reveal">Utanför jobbet</h2>
             <div class="dog-wrap dog-inline reveal" aria-hidden="true">
                 <figure class="dog">
-                    <img class="awake" src="assets/hund.jpg" alt="" width="112" height="112">
-                    <img class="asleep" src="assets/hund-sover.jpg" alt="" width="112" height="112">
+                    <img class="awake" src="assets/hund.jpg" alt="" width="112" height="112" loading="lazy" decoding="async">
+                    <img class="asleep" src="assets/hund-sover.jpg" alt="" width="112" height="112" loading="lazy" decoding="async">
                 </figure>
                 <span class="zzz"><span>z</span><span>z</span><span>Z</span></span>
                 <button class="bone" type="button" aria-label="Kasta benet till Otto"><span class="bone-icon"></span><span class="bone-hint">kasta</span></button>
