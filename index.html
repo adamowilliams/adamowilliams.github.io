@@ -1,176 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adam Williams - Computer Science Graduate</title>
+    <title>Adam Williams · Mjukvaruingenjör</title>
+    <meta name="description" content="Mjukvaruingenjör på Leadcaller i Göteborg.">
+    <meta name="color-scheme" content="light dark">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Header Navigation -->
-    <header class="header">
-        <div class="nav-container">
-            <div></div> <!-- Empty space for better centering -->
-            
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                </ul>
-            </nav>
-            
-            <div></div> <!-- Empty space for better centering -->
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <div class="container">
-        <!-- Profile Section -->
-        <aside class="profile-section">
-            <div class="profile-image">
-                <img src="assets/profilpic3.jpg" alt="Adam Williams">
+    <main class="page">
+        <header class="head">
+            <img class="avatar" src="assets/profilpic3.jpg" alt="Adam Williams" width="72" height="72">
+            <div>
+                <h1>Adam Williams</h1>
+                <p class="role">Mjukvaruingenjör på Leadcaller i Göteborg</p>
             </div>
-            
-            <h1 class="profile-name">Adam Williams</h1>
-            
-            <div class="profile-links">
-                <a href="https://github.com/adamowilliams" class="profile-btn" target="_blank">GitHub</a>
-                <a href="mailto:adamw.codes@gmail.com" class="profile-btn">Email</a>
-                <a href="https://linkedin.com/in/adam-williams-614870167" class="profile-btn" target="_blank">LinkedIn</a>
-                <a href="assets/Adam_Williams_CV.pdf" class="profile-btn" download>Resume</a>
-            </div>
-        </aside>
+        </header>
 
-        <!-- Main Content -->
-        <main class="content-section" id="home">
-            <div class="intro-text">
-                <p>I'm a <span class="highlight">Computer Science graduate</span> with a passion for <span class="highlight">Python backend development</span> and <span class="highlight">machine learning</span>. I love building systems that solve real-world problems and understanding how everything works as a whole.</p>
-            </div>
+        <nav class="links" aria-label="Kontakt">
+            <a href="https://github.com/adamowilliams" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/adam-williams-614870167" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:adamw.codes@gmail.com">E-post</a>
+        </nav>
 
-            <section class="current-role">
-                <h2>What I'm Up To</h2>
-                <p>Building a compliance automation startup while exploring opportunities in Python development and machine learning</p>
-                
-                <div class="affiliations">
-                    <ul>
-                        <li><a href="#" target="_blank">Startup Co-founder & Tech-lead (Compliance Automation)</a></li>
-                    </ul>
-                </div>
-            </section>
+        <p class="rule">Min tumregel är att det jag gör mer än tre gånger om dagen förtjänar att bli enklare.</p>
+        <p>Jag jobbar över hela plattformen och tycker mest om att följa något hela vägen ut till dem som använder det och se vad som skaver.</p>
 
-            <section class="projects-section" id="projects">
-                <h2 class="section-title">Featured Projects</h2>
-                
-                <article class="project">
-                    <h3>Compliance Automation Platform</h3>
-                    <p class="project-description">
-                        Currently co-developing a comprehensive tool to simplify sustainability regulation compliance for businesses. Leading the technical architecture including database design, decision logic implementation, and scalable system development. Contributing to UI flow design and content structuring to create an intuitive user experience for complex regulatory processes.
-                    </p>
-                    
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">FastAPI</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">Google Cloud</span>
-                    </div>
-                    
-                    <div class="project-links">
-                        <a href="#" class="project-link">In Development</a>
-                    </div>
-                </article>
+        <section id="nu">
+            <h2>Nu</h2>
+            <p><a href="https://www.leadcaller.com" target="_blank" rel="noopener">Leadcaller</a> gör AI som svarar i telefon och chatt på företags webbplatser. Plattformen har hanterat över 100 000 samtal sedan april 2026. Några saker jag har byggt där:</p>
 
-                <article class="project">
-                    <h3>Finance Tracker with ML Integration</h3>
-                    <p class="project-description">
-                        Full-stack application combining React frontend with Django backend to track personal finances. Integrated machine learning algorithms to automatically categorize transactions and predict spending trends. Independently managed both frontend and backend development, implementing secure authentication and deploying to production using third-party hosting services.
-                    </p>
-                    
-                    <div class="tech-stack">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Scikit-learn</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">JWT</span>
-                    </div>
-                    
-                    <div class="project-links">
-                        <a href="https://github.com/adamowilliams/PFT-project.git" class="project-link" target="_blank">View Code</a>
-                    </div>
-                </article>
-                
-                <article class="project">
-                    <h3>Job Hunter App - NLP-Powered Job Search</h3>
-                    <p class="project-description">
-                        Developing an intelligent job search tool that fetches listings via APIs and web scraping, then uses NLP techniques to summarize job descriptions and filter by keywords. Built with Python backend using FastAPI, with Docker containerization and Google Cloud deployment. Designed to support efficient, personalized job hunting with automated analysis.
-                    </p>
-                    
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">FastAPI</span>
-                        <span class="tech-tag">Pandas</span>
-                        <span class="tech-tag">NLP</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">Google Cloud</span>
-                        <span class="tech-tag">Web Scraping</span>
-                    </div>
-                    
-                    <div class="project-links">
-                        <a href="https://github.com/adamowilliams/job-helper.git" class="project-link" target="_blank">View Code</a>
-                    </div>
-                </article>
-            </section>
+            <article class="work">
+                <h3>Återuppringning och tidsbokning</h3>
+                <p>Besökare som lämnar sitt nummer på en kunds webbplats blir uppringda, antingen av personalen eller av en AI-agent som tar reda på vad ärendet gäller och bokar en tid. Jag har jobbat med samtalsflödet, kopplingen till personalens telefoner och att tider bokas i kundföretagets tidszon.</p>
+                <p class="stack">TypeScript, Node.js, Twilio, OpenAI</p>
+            </article>
 
-            <section class="skills-section" id="skills">
-                <h2 class="section-title">Technical Skills</h2>
-                
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Frontend Development</h3>
-                        <div class="skill-list">
-                            <div class="skill">JavaScript (ES6+)</div>
-                            <div class="skill">TypeScript</div>
-                            <div class="skill">React.js</div>
-                            <div class="skill">Vue.js</div>
-                            <div class="skill">HTML5 & CSS3</div>
-                            <div class="skill">Tailwind CSS</div>
-                            <div class="skill">Responsive Design</div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Backend Development</h3>
-                        <div class="skill-list">
-                            <div class="skill">Node.js</div>
-                            <div class="skill">Python</div>
-                            <div class="skill">Express.js</div>
-                            <div class="skill">Django</div>
-                            <div class="skill">REST APIs</div>
-                            <div class="skill">GraphQL</div>
-                            <div class="skill">Authentication (JWT)</div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Database & DevOps</h3>
-                        <div class="skill-list">
-                            <div class="skill">PostgreSQL</div>
-                            <div class="skill">MongoDB</div>
-                            <div class="skill">MySQL</div>
-                            <div class="skill">Git & GitHub</div>
-                            <div class="skill">Docker</div>
-                            <div class="skill">AWS/Heroku</div>
-                            <div class="skill">CI/CD</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-    <script src="main.js"></script>
+            <article class="work">
+                <h3>Verktyg för säljteamet</h3>
+                <p>Säljarna ringer mycket, och varje manuellt steg märks. Jag har byggt verktygen runt deras dag: ringlistor som fylls på av sig själva, en tavla som visar dagens läge och kopplingar till systemet de ringer i.</p>
+                <p class="stack">TypeScript, Remix, PostgreSQL</p>
+            </article>
+
+            <article class="work">
+                <h3>Från kod till produktion</h3>
+                <p>Varje ändring deployas till en testmiljö där tester och kontroller körs automatiskt. Bara en körning där allt är grönt kan släppas, och både släpp och tillbakarullning i produktion är ett kommando var.</p>
+                <p class="stack">GitHub Actions, AWS, SST</p>
+            </article>
+
+            <article class="work">
+                <h3>Infrastrukturen</h3>
+                <p>Plattformen körs på AWS med infrastrukturen som kod. Jag har gjort testmiljön billigare genom att stänga ner den nätter och helger och ta bort resurser som ingen använde.</p>
+                <p class="stack">AWS, ECS, Lambda, DynamoDB, PostgreSQL</p>
+            </article>
+        </section>
+
+        <section>
+            <h2>Hur jag jobbar</h2>
+            <p>Jag använder AI varje dag, och mycket av min kod skrivs med hjälp av kodagenter. Allt läser och testar jag själv innan det släpps.</p>
+            <p>Jag ger mig gärna på sådant jag inte kan än. Just nu är det röstmodeller i realtid och hur man mäter om en AI-ändring blev bättre eller sämre.</p>
+        </section>
+
+        <section id="tidigare">
+            <h2>Tidigare</h2>
+            <ul class="earlier">
+                <li>
+                    <h3>Compliance-plattform <span class="year">2025</span></h3>
+                    <p>Var med och grundade ett verktyg för EU:s hållbarhetsregler. Jag byggde databasen och logiken som räknar ut vilka regler som gäller för ett visst företag.</p>
+                </li>
+                <li>
+                    <h3>Job Hunter <span class="year">2025</span></h3>
+                    <p>Hämtar jobbannonser och sammanfattar dem med NLP. <a href="https://github.com/adamowilliams/job-helper" target="_blank" rel="noopener">Kod</a></p>
+                </li>
+                <li>
+                    <h3>Finance Tracker <span class="year">2024</span></h3>
+                    <p>Privatekonomiapp där maskininlärning kategoriserar transaktioner. <a href="https://github.com/adamowilliams/PFT-project" target="_blank" rel="noopener">Kod</a></p>
+                </li>
+                <li>
+                    <h3>Examensarbete <span class="year">2024</span></h3>
+                    <p>Bildklassificering med faltningsnätverk, datavetenskap vid Göteborgs universitet.</p>
+                </li>
+            </ul>
+        </section>
+
+        <footer class="foot">
+            <p>Mitt cv skickar jag gärna. <a href="mailto:adamw.codes@gmail.com?subject=Cv">Mejla mig</a>.</p>
+        </footer>
+    </main>
 </body>
 </html>
