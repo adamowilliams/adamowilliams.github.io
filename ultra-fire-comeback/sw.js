@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='ultra-fire-comeback-shell-v14';
+const CACHE='ultra-fire-comeback-shell-v15';
 const PREFIX='ultra-fire-comeback-shell-';
 const root=new URL('./',self.location.href);
 const assets=['./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg','./exercise-sheet-a.webp','./exercise-sheet-b.webp','./exercise-sheet-c.webp','./exercise-sheet-d.webp','./exercise-sheet-e.webp','./exercise-sheet-f.webp','./exercise-sheet-g.webp','./exercise-sheet-h.webp','./exercise-sheet-i.webp'].map(p=>new URL(p,root).href);
